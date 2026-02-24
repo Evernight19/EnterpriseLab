@@ -96,13 +96,18 @@
           <section id="privacy" aria-labelledby="privacy-heading">
             <h3 id="privacy-heading">Privacy & data settings</h3>
             <form>
+              <!-- Wrapped in <label> with for attribute. Now entire text is clickable. -->
               <div class="form-group">
-                <input type="checkbox" name="location" id="location">
-                <span>Share location for personalised campus recommendations</span>
+                <label class="checkbox-label" for="location">
+                  <input type="checkbox" name="location" id="location">
+                  <span>Share location for personalised campus recommendations</span>
+                </label>
               </div>
               <div class="form-group">
-                <input type="checkbox" name="ai" id="ai" checked>
-                <span>Enable AI recommendations based on my course and interests</span>
+                <label class="checkbox-label" for="ai">
+                  <input type="checkbox" name="ai" id="ai" checked>
+                  <span>Enable AI recommendations based on my course and interests</span>
+                </label>
               </div>
               <button type="button">Save preferences</button>
             </form>
@@ -111,12 +116,15 @@
           <section aria-labelledby="contact-heading">
             <h3 id="contact-heading">Edit contact details</h3>
             <form>
-              <div class="form-group">
-                <input type="email" id="email-edit" value="aoife.murphy@mytudublin.ie">
-              </div>
-              <div class="form-group">
-                <input type="tel" id="phone">
-              </div>
+              <!-- Added explicit <label> elements -->
+            <div class="form-group">
+              <label for="email-edit">Email address</label>
+              <input type="email" id="email-edit" value="aoife.murphy@mytudublin.ie">
+            </div>
+            <div class="form-group">
+              <label for="phone">Mobile phone number</label>
+              <input type="tel" id="phone">
+            </div>
               <button type="button">Save changes</button>
             </form>
           </section>
@@ -139,10 +147,16 @@
     </div>
   </footer>
 
-  <div id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie consent">
-    <p>We use cookies to improve your experience. <a href="#">Cookie policy</a></p>
+  <!-- fixed cookie banner -->
+<div id="cookie-banner" class="cookie-banner" role="dialog" aria-modal="true" aria-labelledby="cookie-heading">
+  <h2 id="cookie-heading" class="visually-hidden">Cookie consent</h2>
+  <p>We use cookies to improve your experience. <a href="#">Cookie policy</a></p>
+
+  <div class="cookie-actions">
     <button type="button" data-cookie-accept>Accept</button>
+    <button type="button" data-cookie-reject>Reject</button>
   </div>
+</div>
 
   <script src="app.js"></script>
 </body>

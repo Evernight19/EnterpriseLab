@@ -123,11 +123,12 @@
 
         <aside class="sidebar" aria-labelledby="sidebar-heading">
           <h3 id="sidebar-heading">Quick links</h3>
+          <!-- Turned into actual links -->
           <ul>
-            <li>Home</li>
-            <li>Events</li>
-            <li>Profile</li>
-            <li>Campus maps</li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="profile.html">Profile</a></li>
+            <li><a href="#">Campus maps</a></li>
           </ul>
         </aside>
       </div>
@@ -140,10 +141,16 @@
     </div>
   </footer>
 
-  <div id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie consent">
-    <p>We use cookies to improve your experience. <a href="#">Cookie policy</a></p>
+  <!-- fixed cookie banner -->
+<div id="cookie-banner" class="cookie-banner" role="dialog" aria-modal="true" aria-labelledby="cookie-heading">
+  <h2 id="cookie-heading" class="visually-hidden">Cookie consent</h2>
+  <p>We use cookies to improve your experience. <a href="#">Cookie policy</a></p>
+
+  <div class="cookie-actions">
     <button type="button" data-cookie-accept>Accept</button>
+    <button type="button" data-cookie-reject>Reject</button>
   </div>
+</div>
 
   <script src="app.js"></script>
 </body>
